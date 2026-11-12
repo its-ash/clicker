@@ -1,0 +1,224 @@
+<!doctype html>
+<!-- Clicker landing page (custom). Download links point at the latest GitHub release asset clicker.apk. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clicker: your phone as a Bluetooth keyboard, touchpad and presentation remote</title>
+<meta name="description" content="Your phone as a Bluetooth keyboard, touchpad and presentation remote.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2563EB">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Clicker: your phone as a Bluetooth keyboard, touchpad and presentation remote">
+<meta property="og:description" content="Your phone as a Bluetooth keyboard, touchpad and presentation remote.">
+<meta property="og:image" content="https://clicker.itsash.in/assets/icon/logo-1024.png">
+<meta property="og:url" content="https://clicker.itsash.in/">
+<link rel="icon" href="assets/icon/logo-1024.png">
+<link rel="apple-touch-icon" href="assets/icon/logo-1024.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #F6F8FF; --bg2: #E9EFFF; --card: #FFFFFF; --line: #D5DEF5;
+    --text: #0F1B3D; --muted: #4B5878;
+    --accent: #2563EB;
+    --link: #1D4ED8; --btn-bg: #2563EB; --btn-fg: #F8FAFC; --tint: #E3ECFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0A1020; --bg2: #0E1730; --card: #131E3B; --line: #263662;
+      --text: #EAF0FF; --muted: #A5B3D4;
+      --accent: #5B8DEF;
+      --link: #8FB1FF; --btn-bg: #2563EB; --btn-fg: #F8FAFC; --tint: #172A57;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--link); }
+  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 8px; top: 8px; background: var(--card); padding: 8px 12px; z-index: 9; }
+
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 8px; }
+  nav .links { display: flex; gap: 20px; font-size: 15px; }
+  nav .links a { color: var(--muted); text-decoration: none; }
+  nav .links a:hover { color: var(--text); text-decoration: underline; }
+
+  .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; padding: 40px 0 72px; }
+  .eyebrow { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--tint); font-size: 13px; font-weight: 600; }
+  h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.06; letter-spacing: -.03em; margin: 16px 0; }
+  h1 span { color: var(--link); }
+  .lead { font-size: 19px; color: var(--muted); max-width: 36ch; margin: 0; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 14px; font-weight: 700; text-decoration: none; border: 1px solid var(--line); color: var(--text); background: var(--card); transition: transform .15s; }
+  .btn svg { width: 20px; height: 20px; }
+  .btn.primary { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+  .btn:hover { transform: translateY(-2px); }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  .art { justify-self: center; text-align: center; }
+  .art img { width: min(260px, 60vw); height: auto; border-radius: 22%; box-shadow: 0 24px 60px rgb(37 99 235 / .4); display: block; margin-inline: auto; }
+  .art .ring { margin-top: 18px; display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+  .art .dot { width: 10px; height: 10px; background: var(--accent); }
+
+  section { padding: 56px 0; }
+  h2 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -.02em; line-height: 1.15; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0; max-width: 60ch; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
+  .feat { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .feat i { display: block; width: 14px; height: 14px; background: var(--accent); margin-bottom: 14px; }
+  .feat h3 { font-size: 18px; margin: 0 0 6px; }
+  .feat p { margin: 0; color: var(--muted); font-size: 15px; }
+  .steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 30px 0 0; padding: 0; counter-reset: s; }
+  .steps li { list-style: none; counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; background: var(--btn-bg); color: var(--btn-fg); font-weight: 800; margin-bottom: 12px; }
+  .steps strong { display: block; font-size: 17px; margin-bottom: 4px; }
+  .steps span { color: var(--muted); font-size: 15px; }
+  .band { background: var(--bg2); border-block: 1px solid var(--line); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .box h3 { margin: 0 0 10px; font-size: 18px; }
+  .box ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+  .box li { margin: 6px 0; }
+  .box li b { color: var(--text); }
+  .final { text-align: center; }
+  .final .cta { justify-content: center; }
+  .final .sub { margin-inline: auto; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 16px; }
+    .lead { margin-inline: auto; } .cta { justify-content: center; }
+    .grid { grid-template-columns: 1fr 1fr; } nav .links { display: none; }
+  }
+  @media (max-width: 580px) { .grid, .steps, .two { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <nav aria-label="Main">
+    <a class="brand" href="#"><img src="assets/icon/logo-1024.png" alt="">Clicker</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#how">How to use</a>
+      <a href="#privacy">Privacy</a>
+      <a href="https://github.com/its-ash/clicker">GitHub</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <div>
+      <span class="eyebrow">Free · Nothing to install on the other side</span>
+      <h1>Your phone as a <span>keyboard, touchpad and slide clicker</span>.</h1>
+      <p class="lead">Your phone as a Bluetooth keyboard, touchpad and presentation remote.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/its-ash/clicker/releases/latest/download/clicker.apk" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+          Download APK
+        </a>
+        <a class="btn" href="https://github.com/its-ash/clicker">View on GitHub</a>
+      </div>
+      <p class="meta">Android 9 or newer · Phone must support Bluetooth HID device mode</p>
+    </div>
+    <div class="art">
+      <img src="assets/icon/logo-1024.png" alt="Clicker app icon: white pixel art on a blue background" width="260" height="260">
+      <div class="ring"><span class="dot" aria-hidden="true"></span>Pairs like any Bluetooth keyboard</div>
+    </div>
+  </section>
+
+  <div class="band">
+    <section class="wrap" id="features">
+      <h2>What Clicker does</h2>
+      <p class="sub">Works with a laptop, tablet or smart TV over Bluetooth. Nothing to install on the other side.</p>
+      <div class="grid">
+        <article class="feat"><i></i><h3>Touchpad</h3><p>One finger moves, tap clicks, two-finger tap right-clicks, two-finger drag scrolls. Left and Right buttons, drag lock and a speed setting.</p></article>
+        <article class="feat"><i></i><h3>Keyboard</h3><p>Type with the phone keyboard. Enter, Backspace, arrows, Esc, Tab, Home / End, Page Up / Down, and Ctrl, Alt, Shift and Win toggles.</p></article>
+        <article class="feat"><i></i><h3>Presenter</h3><p>Big Next and Previous buttons, Start (F5), End (Esc), Black screen (B), the phone volume keys as Next / Previous, and an optional timer.</p></article>
+        <article class="feat"><i></i><h3>Media remote</h3><p>Play / pause, next, previous, volume up and down, and mute.</p></article>
+        <article class="feat"><i></i><h3>Reconnects by itself</h3><p>Remembers the last host and reconnects automatically. A notification keeps the link alive while connected.</p></article>
+        <article class="feat"><i></i><h3>Clear about support</h3><p>Not every phone can act as a Bluetooth keyboard. Clicker tells you clearly when yours cannot.</p></article>
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap" id="how">
+    <h2>How to use it</h2>
+    <p class="sub">Pair once, then it reconnects on its own.</p>
+    <ol class="steps">
+      <li><strong>Allow Bluetooth</strong><span>Open Clicker and allow the Nearby devices permission. Turn Bluetooth on if it is off.</span></li>
+      <li><strong>Pair with your computer</strong><span>In the Hosts tab, pick a paired computer, tablet or TV, or make the phone discoverable and pair from the other device as you would a keyboard.</span></li>
+      <li><strong>Pick a tab</strong><span>Use Touchpad, Keyboard, Presenter or Media. The phone now behaves like that device.</span></li>
+      <li><strong>Present or type</strong><span>Flip slides with the big buttons or the volume keys, move the pointer, or type on the phone keyboard.</span></li>
+    </ol>
+  </section>
+
+  <div class="band">
+    <section class="wrap" id="privacy">
+      <h2>Permissions and privacy</h2>
+      <p class="sub">No account, no analytics. What you type and tap goes straight to the device you connected over Bluetooth. The only call to the internet is the update check in Settings.</p>
+      <div class="two">
+        <div class="box">
+          <h3>What it asks for, and why</h3>
+          <ul>
+            <li><b>Bluetooth / Nearby devices:</b> to list paired devices, connect and become discoverable.</li>
+            <li><b>Notifications and foreground service:</b> a notification keeps the connection alive while connected, with a Disconnect button.</li>
+            <li><b>Internet:</b> the update check only.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Honest limits</h3>
+          <ul>
+            <li>Needs a phone that supports <b>Bluetooth HID device mode</b>. Some models do not.</li>
+            <li>Text is typed as a US-layout keyboard, so the other device should use a matching layout.</li>
+            <li>Bluetooth range and latency depend on your phone and the other device.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap" id="requirements">
+    <h2>Requirements and install</h2>
+    <div class="two">
+      <div class="box">
+        <h3>Requirements</h3>
+        <ul>
+          <li>Android 9 (API 28) or newer.</li>
+          <li>A phone that supports Bluetooth HID device mode.</li>
+          <li>A laptop, tablet or smart TV with Bluetooth.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Install the APK</h3>
+        <ul>
+          <li>Download the APK on your phone and open it.</li>
+          <li>If Android asks, allow your browser to install unknown apps.</li>
+          <li>Prefer updates in one place? Get it from <a href="https://store.itsash.in">Ash Store</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap final">
+    <h2>Leave the remote at home</h2>
+    <p class="sub">Free to download. No account needed.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/its-ash/clicker/releases/latest/download/clicker.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+        Download APK
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Clicker · <a href="https://github.com/its-ash/clicker">GitHub</a> · <a href="https://store.itsash.in">Ash Store</a></span>
+  <span>Developed by <a href="https://itsash.github.io">Ashvini Jangid</a></span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "id": "clicker",
+  "name": "Clicker",
+  "repo": "its-ash/clicker",
+  "package": "com.itsash.clicker",
+  "tagline": "Your phone as a Bluetooth keyboard, touchpad and presentation remote.",
+  "description": "Clicker turns your phone into a wireless keyboard, mouse and slide clicker for a laptop, tablet or smart TV. Nothing to install on the other side: pair over Bluetooth like any keyboard. Use the touchpad with tap, right-click and two-finger scroll, type with your phone keyboard, flip slides with big Next and Previous buttons or the volume keys, and control media and volume. It reconnects to your last device by itself. Needs Android 9 or newer and a phone that supports Bluetooth HID device mode.",
+  "category": "Tools",
+  "icon": "assets/icon/logo-1024.png",
+  "homepage": "https://clicker.itsash.in/"
+}
