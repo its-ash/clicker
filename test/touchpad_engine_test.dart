@@ -108,4 +108,25 @@ void main() {
     engine.up(3, t0 + const Duration(milliseconds: 80));
     expect(sink.clicks, [HidButton.middle]);
   });
+
+  test('cancelPointer clears gesture without firing a click', () {
+    engine.down(1, const Offset(50, 50), t0);
+    engine.cancelPointer(1);
+    expect(sink.clicks, isEmpty);
+    expect(engine.fingers, 0);
+
+    // Subsequent tap still works normally.
+    engine.down(2, const Offset(50, 50), t0 + const Duration(milliseconds: 50));
+    engine.up(2, t0 + const Duration(milliseconds: 100));
+    expect(sink.clicks, [HidButton.left]);
+  });
+
+  test('cancelPointer on last finger of multi-finger touch does not click', () {
+    engine.down(1, const Offset(10, 10), t0);
+    engine.down(2, const Offset(40, 10), t0);
+    engine.up(1, t0 + const Duration(milliseconds: 50));
+    engine.cancelPointer(2);
+    expect(sink.clicks, isEmpty);
+    expect(engine.fingers, 0);
+  });
 }

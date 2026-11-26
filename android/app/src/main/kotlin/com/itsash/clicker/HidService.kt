@@ -22,6 +22,7 @@ class HidService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_DISCONNECT) {
             HidController.disconnect()
+            if (!HidController.isConnected) stopSelf()
             return START_NOT_STICKY
         }
         val host = intent?.getStringExtra(EXTRA_HOST) ?: "host"

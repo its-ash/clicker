@@ -25,7 +25,7 @@ class _TouchpadScreenState extends State<TouchpadScreen> {
   @override
   void dispose() {
     _engine.cancel();
-    widget.store.setButton(HidButton.left | HidButton.right, false);
+    widget.store.setButton(HidButton.left | HidButton.right, false, notify: false);
     super.dispose();
   }
 
@@ -49,7 +49,7 @@ class _TouchpadScreenState extends State<TouchpadScreen> {
                 onPointerDown: (e) => _engine.down(e.pointer, e.localPosition, e.timeStamp),
                 onPointerMove: (e) => _engine.moved(e.pointer, e.localPosition),
                 onPointerUp: (e) => _engine.up(e.pointer, e.timeStamp),
-                onPointerCancel: (e) => _engine.up(e.pointer, const Duration(days: 1)),
+                onPointerCancel: (e) => _engine.cancelPointer(e.pointer),
                 child: UiSurface(
                   tone: dragLock ? UiStatus.accent : null,
                   child: SizedBox.expand(

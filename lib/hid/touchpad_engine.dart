@@ -90,6 +90,11 @@ class TouchpadEngine {
     _maxPointers = 0;
   }
 
+  void cancelPointer(int id) {
+    if (_pointers.remove(id) == null) return;
+    if (_pointers.isEmpty) _maxPointers = 0;
+  }
+
   void cancel() {
     _pointers.clear();
     _maxPointers = 0;

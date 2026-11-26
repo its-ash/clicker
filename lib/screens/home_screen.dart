@@ -27,6 +27,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   int _tab = 0;
   bool _volumeBound = false;
+  bool _settingsOpen = false;
 
   @override
   void initState() {
@@ -56,7 +57,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   /// Volume keys act as slide keys only on the Presenter tab while connected.
   void _syncVolume() {
-    final want = _tab == _presenterTab && widget.settings.volumeKeys && widget.store.connected;
+    final want = !_settingsOpen && _tab == _presenterTab && widget.settings.volumeKeys && widget.store.connected;
     final keys = widget.settings.slideKeys;
     if (want == _volumeBound && !want) return;
     _volumeBound = want;
@@ -68,11 +69,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     _syncVolume();
   }
 
-  Future<void> _openSettings() {
+  Future<void> _openSettings() async {
     // Volume keys keep their normal job outside the Presenter tab.
-    return Navigator.of(context).push(
+    _settingsOpen = true;
+    _syncVolume();
+    await Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (_) => SettingsScreen(store: widget.store, settings: widget.settings)),
     );
+    _settingsOpen = false;
+    if (mounted) _syncVolume();
   }
 
   static const _items = [

@@ -36,12 +36,12 @@ object HidController {
     private val mainExecutor = Executor { main.post(it) }
     private val sender = Executors.newSingleThreadExecutor()
 
-    private var hid: BluetoothHidDevice? = null
+    @Volatile private var hid: BluetoothHidDevice? = null
     private var registered = false
     private var starting = false
     private var unsupportedMessage: String? = null
-    private var host: BluetoothDevice? = null
-    private var connState = BluetoothProfile.STATE_DISCONNECTED
+    @Volatile private var host: BluetoothDevice? = null
+    @Volatile private var connState = BluetoothProfile.STATE_DISCONNECTED
     private var inited = false
 
     /** Called on the main thread whenever the state map changes. */
@@ -57,7 +57,7 @@ object HidController {
                 when (i?.getIntExtra(BluetoothAdapter.EXTRA_STATE, -1)) {
                     BluetoothAdapter.STATE_ON -> register()
                     BluetoothAdapter.STATE_OFF -> {
-                        hid = null
+                        closeProxy()
                         registered = false
                         starting = false
                         host = null
@@ -69,10 +69,16 @@ object HidController {
             }
         }
         if (Build.VERSION.SDK_INT >= 33) {
-            app.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+            app.registerReceiver(receiver, filter, Context.RECEIVER_EXPORTED)
         } else {
             app.registerReceiver(receiver, filter)
         }
+    }
+
+    private fun closeProxy() {
+        val dev = hid ?: return
+        hid = null
+        runCatching { adapter()?.closeProfileProxy(BluetoothProfile.HID_DEVICE, dev) }
     }
 
     private fun prefs() = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -155,6 +161,7 @@ object HidController {
                 override fun onServiceConnected(profile: Int, proxy: BluetoothProfile) {
                     if (profile != BluetoothProfile.HID_DEVICE) return
                     val dev = proxy as BluetoothHidDevice
+                    if (hid != null && hid !== dev) closeProxy()
                     hid = dev
                     val sdp = BluetoothHidDeviceAppSdpSettings(
                         "Clicker", "Phone keyboard, mouse and presenter", "Ash",
@@ -166,6 +173,7 @@ object HidController {
                         false
                     }
                     if (!accepted) {
+                        closeProxy()
                         starting = false
                         unsupportedMessage = "registerApp was refused by this phone."
                         changed()
@@ -174,7 +182,7 @@ object HidController {
 
                 override fun onServiceDisconnected(profile: Int) {
                     if (profile != BluetoothProfile.HID_DEVICE) return
-                    hid = null
+                    closeProxy()
                     registered = false
                     starting = false
                     host = null
@@ -298,9 +306,10 @@ object HidController {
     @Suppress("MissingPermission")
     private fun send(id: Int, data: ByteArray): Boolean {
         val h = host ?: return false
+        val dev = hid ?: return false
         if (connState != BluetoothProfile.STATE_CONNECTED) return false
         return try {
-            hid?.sendReport(h, id, data) ?: false
+            dev.sendReport(h, id, data)
         } catch (e: Exception) {
             false
         }

@@ -140,12 +140,12 @@ class HidStore extends ChangeNotifier implements TouchpadSink {
   }
 
   /// Hold or release a mouse button (drag lock, press-and-hold buttons).
-  void setButton(int button, bool down) {
+  void setButton(int button, bool down, {bool notify = true}) {
     final next = down ? (_held | button) : (_held & ~button);
     if (next == _held) return;
     _held = next;
     if (connected) _platform.buttons(_held);
-    _notify();
+    if (notify) _notify();
   }
 
   // --- media / presenter -------------------------------------------------------------------
